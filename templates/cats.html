@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Пациенты — Ветклиника{% endblock %}
+
+{% block content %}
+    <h1>Пациенты клиники</h1>
+
+    {% if msg == "registered" %}
+        <p class="success">Аккаунт создан, вы вошли в систему.</p>
+    {% elif msg == "deleted" %}
+        <p class="success">Карточка кота удалена.</p>
+    {% elif msg == "notfound" %}
+        <p class="error">Кот не найден.</p>
+    {% endif %}
+
+    <table id="cats-table">
+        <tr>
+            <th>ID</th>
+            <th>Кличка</th>
+            <th>Порода</th>
+            <th>Статус</th>
+            <th>Замеров</th>
+            <th></th>
+        </tr>
+
+        {% for cat in cats %}
+            <tr>
+                <td>{{ cat.id }}</td>
+                <td><a href="/cats/{{ cat.id }}">{{ cat.name }}</a></td>
+                <td>{{ cat.breed }}</td>
+                <td>{{ cat.status }}</td>
+                <td>{{ cat.weighings | length }}</td>
+                <td>
+                    {% if user.role in ("admin", "moderator") %}
+                        <a class="btn btn-small" href="/cats/{{ cat.id }}/edit">Изменить</a>
+                    {% endif %}
+                    {% if user.role == "admin" %}
+                        <form class="inline" method="post" action="/cats/{{ cat.id }}/delete"
+                              onsubmit="return confirm('Удалить карточку кота?');">
+                            <button class="btn btn-danger btn-small" type="submit">Удалить</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr id="empty-row">
+                <td colspan="6">Пока ни одного кота.</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    {% if user.role == "admin" %}
+        <h2>Добавить кота</h2>
+        <form id="create-form">
+            <label>Кличка
+                <input type="text" name="name" maxlength="100" required>
+            </label>
+            <label>Порода
+                <input type="text" name="breed" maxlength="100" placeholder="не указана">
+            </label>
+            <label>Статус
+                <select name="status">
+                    {% for s in statuses %}
+                        <option value="{{ s }}">{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <p id="form-msg"></p>
+            <button type="submit">Добавить</button>
+        </form>
+
+        <script>
+            // Форма отправляется через fetch, страница не перезагружается.
+            const form = document.getElementById("create-form");
+            const msg = document.getElementById("form-msg");
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                msg.className = "";
+                msg.textContent = "";
+
+                const payload = {
+                    name: form.name.value.trim(),
+                    breed: form.breed.value.trim() || "не указана",
+                    status: form.status.value
+                };
+
+                const response = await fetch("/api/cats", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const data = await response.json().catch(() => ({}));
+                    msg.className = "error";
+                    msg.textContent = "Не удалось добавить: " + (data.detail || response.status);
+                    return;
+                }
+
+                const cat = await response.json();
+                const emptyRow = document.getElementById("empty-row");
+                if (emptyRow) {
+                    emptyRow.remove();
+                }
+
+                const row = document.createElement("tr");
+                const idCell = document.createElement("td");
+                idCell.textContent = cat.id;
+                const nameCell = document.createElement("td");
+                const link = document.createElement("a");
+                link.href = "/cats/" + cat.id;
+                link.textContent = cat.name;
+                nameCell.appendChild(link);
+                const breedCell = document.createElement("td");
+                breedCell.textContent = cat.breed;
+                const statusCell = document.createElement("td");
+                statusCell.textContent = cat.status;
+                const countCell = document.createElement("td");
+                countCell.textContent = "0";
+                const actionsCell = document.createElement("td");
+                const editLink = document.createElement("a");
+                editLink.className = "btn btn-small";
+                editLink.href = "/cats/" + cat.id + "/edit";
+                editLink.textContent = "Изменить";
+                actionsCell.appendChild(editLink);
+
+                row.append(idCell, nameCell, breedCell, statusCell, countCell, actionsCell);
+                document.getElementById("cats-table").appendChild(row);
+
+                msg.className = "success";
+                msg.textContent = "Кот добавлен";
+                form.reset();
+            });
+        </script>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,246 @@
+/* Единый файл оформления: палитра из трёх основных цветов — фон, основной (синий), акцентный (красный). */
+:root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --primary: #24527a;
+    --primary-dark: #1a3d5c;
+    --accent: #c0392b;
+    --ok: #2e7d32;
+    --text: #1f2933;
+    --border: #d6dde6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Шапка на flexbox: логотип, меню, блок пользователя. */
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 24px;
+    background: var(--primary);
+}
+
+.topbar a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+}
+
+.nav-links a {
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 12px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 24px;
+}
+
+h2 {
+    margin: 24px 0 12px;
+    font-size: 18px;
+}
+
+/* Таблицы: рамка, отступы в ячейках и скруглённые углы. */
+table {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+th,
+td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: #e8eef6;
+    font-weight: 600;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f7fafd;
+}
+
+/* Единый стиль форм и полей ввода. */
+form {
+    display: grid;
+    gap: 12px;
+    max-width: 420px;
+    margin-bottom: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+form.inline {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    outline: 2px solid rgba(36, 82, 122, 0.25);
+}
+
+button,
+.btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-danger {
+    background: var(--accent);
+}
+
+.btn-danger:hover {
+    background: #9c2b21;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* Плитки со сводными числами на странице статистики: CSS Grid. */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.card {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: #52606d;
+    font-size: 14px;
+}
+
+.card-value {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+tbody tr.highlight {
+    background: #fdf3d5;
+}
+
+/* Сообщения об ошибке и успехе. */
+.error,
+.success {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.error {
+    border-left: 4px solid var(--accent);
+    background: #fdecea;
+    color: var(--accent);
+}
+
+.success {
+    border-left: 4px solid var(--ok);
+    background: #eaf5eb;
+    color: var(--ok);
+}

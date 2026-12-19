@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Ветклиника{% endblock %}
+
+{% block content %}
+    <h1>Регистрация</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="/api/register">
+        <label>Логин
+            <input type="text" name="username" value="{{ username }}"
+                   minlength="3" maxlength="50" required>
+        </label>
+        <label>Пароль
+            <input type="password" name="password" minlength="6" required>
+        </label>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <p>Уже есть аккаунт? <a href="/login">Войти</a>.</p>
+{% endblock %}

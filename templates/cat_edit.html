@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Изменение карточки — Ветклиника{% endblock %}
+
+{% block content %}
+    <h1>Изменение карточки: {{ cat.name }}</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="/cats/{{ cat.id }}/edit">
+        <label>Кличка
+            <input type="text" name="name" value="{{ cat.name }}" maxlength="100" required>
+        </label>
+        <label>Порода
+            <input type="text" name="breed" value="{{ cat.breed }}" maxlength="100">
+        </label>
+        <label>Статус
+            <select name="status">
+                {% for s in statuses %}
+                    <option value="{{ s }}" {% if s == cat.status %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <a href="/cats/{{ cat.id }}">Назад к карточке</a>
+{% endblock %}

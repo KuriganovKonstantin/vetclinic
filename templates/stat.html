@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Статистика — Ветклиника{% endblock %}
+
+{% block content %}
+    <h1>Статистика взвешиваний</h1>
+
+    <div class="cards">
+        <div class="card"><span class="card-value">{{ summary.total_cats }}</span>Котов в базе</div>
+        <div class="card"><span class="card-value">{{ summary.on_treatment }}</span>На лечении</div>
+        <div class="card"><span class="card-value">{{ summary.measurements }}</span>Замеров всего</div>
+        <div class="card">
+            <span class="card-value">
+                {{ summary.last_measure.strftime("%d.%m.%Y") if summary.last_measure else "---" }}
+            </span>
+            Последний замер
+        </div>
+    </div>
+
+    <h2>Вес по породам</h2>
+    <table>
+        <tr>
+            <th>Порода</th>
+            <th>Котов</th>
+            <th>Средний вес, кг</th>
+            <th>Максимальный, кг</th>
+            <th>Минимальный, кг</th>
+        </tr>
+        {% for row in stats %}
+            <tr>
+                <td>{{ row.breed }}</td>
+                <td>{{ row.cats }}</td>
+                <td>{{ row.avg | round(2) if row.avg is not none else "---" }}</td>
+                <td>{{ row.max if row.max is not none else "---" }}</td>
+                <td>{{ row.min if row.min is not none else "---" }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Данных пока нет.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

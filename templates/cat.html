@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cat.name }} — Ветклиника{% endblock %}
+
+{% block content %}
+    <h1>{{ cat.name }}</h1>
+
+    <table>
+        <tr><th>Порода</th><td>{{ cat.breed }}</td></tr>
+        <tr><th>Статус</th><td>{{ cat.status }}</td></tr>
+        <tr><th>Кто последним изменил</th>
+            <td>{{ cat.updated_by.username if cat.updated_by else "---" }}</td>
+        </tr>
+    </table>
+
+    <p>
+        <a class="btn btn-small" href="/cats">Назад к списку</a>
+        {% if user.role in ("admin", "moderator") %}
+            <a class="btn btn-small" href="/cats/{{ cat.id }}/edit">Изменить</a>
+        {% endif %}
+        {% if user.role == "admin" %}
+            <form class="inline" method="post" action="/cats/{{ cat.id }}/delete"
+                  onsubmit="return confirm('Удалить карточку кота?');">
+                <button class="btn btn-danger btn-small" type="submit">Удалить</button>
+            </form>
+        {% endif %}
+    </p>
+
+    <h2>Замеры</h2>
+    <table>
+        <tr>
+            <th>Дата</th>
+            <th>Вес, кг</th>
+            <th>Температура, °C</th>
+            <th>Упитанность (1–9)</th>
+        </tr>
+        {% for w in cat.weighings | reverse %}
+            <tr>
+                <td>{{ w.measured_at.strftime("%d.%m.%Y") }}</td>
+                <td>{{ w.weight }}</td>
+                <td>{{ w.temperature }}</td>
+                <td>{{ w.condition_score }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">Замеров пока нет — их добавляет загрузка CSV.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

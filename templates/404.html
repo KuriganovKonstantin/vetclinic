@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена — Ветклиника{% endblock %}
+
+{% block content %}
+    <h1>404 — не найдено</h1>
+
+    <p>{% if what %}{{ what }}{% else %}Запись{% endif %} не существует или была удалена.</p>
+    <p><a href="/cats">К списку пациентов</a></p>
+{% endblock %}
